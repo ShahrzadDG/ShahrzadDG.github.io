@@ -731,6 +731,283 @@
 
 
 
+<div class="item" id="researchintel">
+  <h3>ResearchIntel — Agentic RAG for Scientific Literature Discovery &amp; Evidence Analysis</h3>
+
+  <p class="meta">
+    Agentic AI &amp; LLM Engineering • Python, LangChain, ReAct, 
+    OpenAI API, RAG, FAISS, Pydantic • Independent Project • 12.2026 – Present
+  </p>
+
+  <ul>
+    <li>
+      <b>Goal:</b> Developing an Agentic Retrieval-Augmented 
+      Generation (Agentic RAG) system to automate scientific literature 
+      discovery, document processing, evidence retrieval, structured 
+      information extraction, and comparative analysis. The system 
+      transforms natural-language research questions into structured, 
+      source-traceable scientific reports.
+    </li>
+
+    <li>
+      <b>Project status:</b> Functional prototype under active development, 
+      with a particular focus on systematic evaluation, evidence reliability, 
+      and agent performance optimization.
+    </li>
+
+    <li>
+      <b>Part 1 — Agentic AI Architecture &amp; Tool Orchestration:</b>
+      <ul>
+        <li>
+          Designed and implemented a modular AI agent using LangChain, 
+          the ReAct framework, and OpenAI GPT-4.1-mini.
+        </li>
+        <li>
+          Implemented dynamic tool selection and multi-step task execution, 
+          enabling the agent to determine which research tools to use 
+          based on the user's question and available information.
+        </li>
+        <li>
+          Developed four specialized tools for scientific publication 
+          discovery, document ingestion, semantic evidence retrieval, 
+          and structured information extraction.
+        </li>
+        <li>
+          Integrated session-level conversation and research memory 
+          to support follow-up questions and incremental literature 
+          analysis.
+        </li>
+        <li>
+          Developed an interactive command-line interface for 
+          natural-language interaction with the research agent.
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <b>Part 2 — Document Processing &amp; RAG Pipeline:</b>
+      <ul>
+        <li>
+          Implemented automated scientific publication discovery 
+          using the arXiv API.
+        </li>
+        <li>
+          Developed a document ingestion pipeline for downloading, 
+          caching, and extracting text from scientific PDF documents 
+          using PyPDFLoader.
+        </li>
+        <li>
+          Implemented recursive text chunking with overlapping text 
+          segments to preserve contextual information.
+        </li>
+        <li>
+          Generated dense vector representations using OpenAI 
+          text-embedding-3-small.
+        </li>
+        <li>
+          Built paper-specific FAISS vector indexes to enable 
+          semantic similarity search and targeted evidence retrieval 
+          across individual or multiple scientific publications.
+        </li>
+        <li>
+          Preserved document metadata, including publication IDs, 
+          page numbers, and chunk identifiers, to support 
+          source-level traceability.
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <b>Part 3 — Structured Information Extraction &amp; Evidence Validation:</b>
+      <ul>
+        <li>
+          Developed dedicated LLM extraction pipelines using 
+          LangChain Expression Language (LCEL), prompt templates, 
+          prompt engineering, and JSON output parsing.
+        </li>
+        <li>
+          Designed structured extraction schemas for scientific 
+          methodologies, model architectures, training datasets, 
+          evaluation metrics, reported results, and limitations.
+        </li>
+        <li>
+          Applied Pydantic schema validation to enforce structured 
+          and machine-readable LLM outputs.
+        </li>
+        <li>
+          Implemented source-ID validation, supporting quotation 
+          checks, and verification flags to identify findings 
+          requiring further verification.
+        </li>
+        <li>
+          Developed structured report generation with JSON-based 
+          persistence of research questions, comparative reports, 
+          extracted findings, citation validation results, 
+          and tool execution traces.
+        </li>
+        <li>
+          Implemented basic unit tests for citation validation 
+          and conversation memory.
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <b>Part 4 — Preliminary Evaluation &amp; Comparative Analysis:</b>
+      <ul>
+        <li>
+          Implemented an initial evaluation pipeline to compare 
+          three different LLM-based approaches:
+          <ul>
+            <li>
+              <b>Standalone LLM:</b> Direct response generation 
+              without document retrieval.
+            </li>
+            <li>
+              <b>Conventional RAG:</b> Semantic evidence retrieval 
+              followed by evidence-based response generation.
+            </li>
+            <li>
+              <b>Agentic RAG:</b> Dynamic tool orchestration, 
+              evidence retrieval, and structured information 
+              extraction.
+            </li>
+          </ul>
+        </li>
+        <li>
+          Conducted an exploratory experiment comparing two 
+          scientific publications on deep learning for 
+          photonic inverse design.
+        </li>
+        <li>
+          <b>Preliminary results:</b>
+          <ul>
+            <li>
+              Standalone LLM (1.82 s): lacked sufficient 
+              publication-specific context to complete the comparison.
+            </li>
+            <li>
+              Conventional RAG (12.40 s): generated a comparison 
+              of both scientific publications.
+            </li>
+            <li>
+              Agentic RAG (11.26 s): generated a partial comparison, 
+              revealing limitations in task completion and 
+              evidence coverage.
+            </li>
+          </ul>
+        </li>
+        <li>
+          The initial experiment identified opportunities for 
+          improving agent reliability, task completion, 
+          evidence coverage, and citation formatting.
+        </li>
+        <li>
+          <b>Note:</b> These results represent a single exploratory 
+          experiment on previously indexed publications, rather 
+          than a controlled benchmark. They do not establish 
+          the superiority of any of the three approaches.
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <b>Part 5 — In Progress: Systematic LLM &amp; Agentic RAG Evaluation:</b>
+      <ul>
+        <li>
+          Developing a reproducible evaluation framework to 
+          systematically compare standalone LLM, conventional RAG, 
+          and Agentic RAG under controlled experimental conditions.
+        </li>
+        <li>
+          Constructing a benchmark dataset of scientific research 
+          questions with manually validated reference answers 
+          and supporting evidence.
+        </li>
+        <li>
+          Planning to evaluate system performance across several 
+          dimensions:
+          <ul>
+            <li>
+              <b>Retrieval quality:</b> Precision@K, Recall@K, 
+              Mean Reciprocal Rank (MRR), and nDCG.
+            </li>
+            <li>
+              <b>Factual correctness:</b> Claim-level accuracy 
+              against reference evidence.
+            </li>
+            <li>
+              <b>Faithfulness:</b> Proportion of generated claims 
+              supported by retrieved context.
+            </li>
+            <li>
+              <b>Citation quality:</b> Citation precision, 
+              completeness, and source validity.
+            </li>
+            <li>
+              <b>Extraction quality:</b> Field-level precision, 
+              recall, and F1-score.
+            </li>
+            <li>
+              <b>Agent performance:</b> Task completion rate, 
+              tool selection accuracy, redundant tool calls, 
+              and execution failures.
+            </li>
+            <li>
+              <b>Output reliability:</b> Schema validation rate 
+              and consistency across repeated experiments.
+            </li>
+            <li>
+              <b>Computational efficiency:</b> End-to-end latency, 
+              token consumption, and API cost.
+            </li>
+          </ul>
+        </li>
+        <li>
+          Investigating how research task complexity influences 
+          the relative performance of conventional and Agentic RAG.
+        </li>
+        <li>
+          Planning to investigate automated evaluation using 
+          LLM-as-a-judge alongside human-validated reference answers.
+        </li>
+        <li>
+          Exploring MLflow integration for experiment tracking, 
+          reproducibility, and evaluation reporting.
+        </li>
+        <li>
+          Improving agent error recovery, citation validation, 
+          and evidence retrieval strategies.
+        </li>
+      </ul>
+    </li>
+
+    <li>
+      <b>Potential Applications:</b> Although the current application 
+      focuses on scientific literature, the modular architecture 
+      is transferable to enterprise knowledge management, 
+      technical document analysis, automated information extraction, 
+      and evidence-based decision support systems.
+    </li>
+
+    <li>
+      The source code, system architecture, preliminary evaluation, 
+      current limitations, and development roadmap are available 
+      in my GitHub repository.
+    </li>
+  </ul>
+
+  <p class="meta" style="margin-top:10px;">
+    🔗 <a href="https://github.com/ShahrzadDG/ResearchIntel-Agentic-RAG"
+          target="_blank" rel="noreferrer">Repository</a>
+  </p>
+</div>
+
+
+
+
+      
+
 <div class="item">
   <h3>Mining insights from Amazon Jewelry Reviews</h3>
   <p class="meta">From business analytics to LLM-driven insight generation • Python & PowerBI • Independent Project</p>
